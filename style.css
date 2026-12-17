@@ -1,28 +1,28 @@
 :root{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --primary-color: #000000;
+    --primary-color: ##FAF9F6;
     --secondary-color: #9a9a0e79 ;
 }
-
+/* === Modelo Pagina === */
 iframe{
     width: 100%;
-    height: 80px;
+    height: 70px;
 }
 body{
-    background-color:white;
-    margin: 0;
-}
-main{
-     background-color:var(--primary-color);
-     margin: 20px;
+    margin: 0px;
 }
 
+main{
+     background-color:var(--primary-color);
+     margin: 0px 20px 0px 20px;
+}
 /*Menu*/
 .MenuNav{
     background-color: var(--secondary-color);
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    margin: auto;
 }
 .MenuNav a{
     margin: 20px 20px 20px 20px;
@@ -34,6 +34,17 @@ main{
 .MenuNav a:hover{
     background-color: rgba(148, 164, 5, 0.525);
     border-radius: 25%;
+
 }
+/*Footer*/
+.footer{
+    background-color: var(--secondary-color);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: auto;
+    align-content: end;
+}
+
 
 
