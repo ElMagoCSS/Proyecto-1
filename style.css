@@ -1,8 +1,10 @@
 :root{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --primary-color: #FAF9F6;
+    --primary-colo-shadow: #e7e7e7;
     --secondary-color: #a0a00bca ;
     --secondary-shadow-color: #70700873;
+    --line-color: #48484166;
 }/*TOP Right BOTTOM Left*/
 *{
     box-sizing: border-box;
@@ -16,6 +18,12 @@ body{
     grid-template-columns: 1fr;
     grid-template-rows: 100px 1fr;
     min-height: 100vh;
+}
+#Titulo{
+    justify-self: center;
+    padding-bottom: 40px;
+    font-size: 40px;
+    font-weight: 650;
 }
 /* ====== HEADER ====== */
 header{
@@ -41,7 +49,7 @@ header{
 }
 .MenuNav a{
     margin: auto;
-    padding: 30px 50px;
+    padding: 33px 100px;
     font-size: 25px;
     font-weight:600;
     text-decoration: none;
@@ -58,12 +66,6 @@ main{
     padding: 20px;
     grid-area: "Main";
 
-}
-#Titulo{
-    justify-self: center;
-    padding-bottom: 40px;
-    font-size: 40px;
-    font-weight: 650;
 }
 
 #Button-up{
@@ -103,11 +105,49 @@ main{
     border:1px dotted;
 }
 /* ### PORTAFOLIO ###*/
+.Portfolio > h3{
+    justify-self: center;
+    font-size: 30px;
+}
+#PortfolioArea{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin: 20px;
+}
+.apartadoProyecto{
+    background-color: var(--primary-colo-shadow);
+    border:1px dotted grey;
+    padding: 10px;
+    margin:auto;
+}
+.apartadoProyecto > h4{
+    font-size: 20px;
+    font-weight: 700;
+}
+.apartadoProyecto > p{
+     font-size: 15px;
+    font-weight: 500;
+}
+.apartadoProyecto > img{
+    padding-left: 15px;
+    height: 200px;
+    width: auto;
+}
+/* ### CONTACTAME ###*/
+.Contactame{
+
+}
+.Contactame > h3{
+    font-size: 30px;
+    font-weight: 700;
+}
 
 /* ====== FOOTER ======*/
 footer{
     background-color: var(--secondary-color);
     grid-area: "Footer";
+    border: 0.2px solid;
 }
 
 
