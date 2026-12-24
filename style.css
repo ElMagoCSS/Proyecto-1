@@ -6,19 +6,27 @@
     --secondary-shadow-color: #70700873;
     --line-color: #48484166;
 }/*TOP Right BOTTOM Left*/
+
 *{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+html, body{
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+
 body{
     display: grid;
     grid-template-areas: "Header" "Main" "Footer";
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
+    grid-template-rows: auto 1fr auto;
     min-height: 100vh;
+    width: auto;
 }
-#Titulo{
+.Titulo{
     justify-self: center;
     padding-bottom: 40px;
     font-size: 40px;
@@ -31,6 +39,7 @@ header{
     display: flex;
     flex-direction: row;
     border: 0.2px solid;
+    min-width: 0;
 }
 #logo{
     background-color: white;
@@ -44,7 +53,9 @@ header{
     display: flex;
     justify-content: space-around;
     width: 100%;
+    display: wrap;
     height: 100px;
+    min-width: 0;
 }
 .MenuNav a{
     margin: auto;
@@ -85,6 +96,7 @@ main{
 .Sobre_mi p{
     font-size: 15px;
     font-weight: 510;
+     overflow-wrap: anywhere;
 }
 .Sobre_mi > div{
     margin: 20px; 
@@ -100,22 +112,19 @@ main{
     margin: 20px 00px 0px 50px;
 }
 #foto{
-    width: 250px;
-    height: 250px;
+    width: 260px;
+    height: 260px;
     border:1px dotted;
+    margin: 10px;
 }
 /* ### PORTAFOLIO ###*/
 .Portfolio{
     margin: 20px;
 }
-.Portfolio > h3{
-    justify-self: center;
-    font-size: 30px;
-}
 #PortfolioArea{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 80px;
     margin: 20px;
 }
 .apartadoProyecto{
@@ -127,10 +136,12 @@ main{
 .apartadoProyecto > h4{
     font-size: 20px;
     font-weight: 700;
+     overflow-wrap: anywhere;
 }
 .apartadoProyecto > p{
      font-size: 15px;
     font-weight: 500;
+     overflow-wrap: anywhere;
 }
 .apartadoProyecto > img{
     padding-left: 15px;
@@ -144,13 +155,7 @@ main{
     flex-direction: column;
     align-items: center;
 }
-.Contactame >h3{
-    font-size: 30px;
-    font-weight: 700;
-    padding: auto;
-}
 #FormularioContacto{
-
     margin: 0 auto;
     
 }
@@ -161,13 +166,19 @@ main{
     border: none;   
 }
 #FormularioContacto > fieldset> input{
-    width: 180x;
+    border: 1px solid rgba(29, 29, 29, 0.721);
+    width: 180px;
     height: 22px;
+    min-width: 0;
+    width: 100%;
 }
 #FormularioContacto > fieldset> textarea{
-    width: 220x;
+    border: 1px solid rgba(29, 29, 29, 0.721);
+    width: 220px;
     height: 90px;
     resize: none;
+    min-width: 0;
+    width: 100%;
 }
 /* ====== FOOTER ======*/
 footer{
@@ -182,6 +193,7 @@ footer p{
     font-size: 20px;
     padding: 5px;
     margin: auto 10px;
+    overflow-wrap: anywhere;
 }
 footer img{
     margin: auto;
@@ -193,3 +205,225 @@ footer div{
     flex-direction: row;
 }
 
+/* === MEDIA QUERIES ===*/
+@media(max-width: 400px){
+header{
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5px;
+    padding: 10px;
+}
+.Titulo{
+    font-size: 25px;
+    padding-bottom: 24px;
+}
+.MenuNav {
+    min-height: auto;
+    justify-content: center;
+    gap: 8px;
+}
+.MenuNav a{
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.Sobre_mi{
+    flex-direction: column;
+    align-items: center;
+}
+.Sobre_mi p{
+    white-space: nowrap;
+}
+.Sobre_mi > div {
+    margin: 2px; 
+}
+
+.InfoListas > ul{
+    margin: 10px 0px 0px 30px;
+}
+.InfoListas > ul> li{
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+#PortfolioArea {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+.apartadoProyecto > img{
+    padding: 0px;
+    height: auto;
+    width: 250px;
+}
+.apartadoProyecto > h4{
+    font-size: 15px;
+}
+.apartadoProyecto > p{
+    font-size: 12px;
+}
+footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    text-align: center;
+}
+}
+@media(min-width: 400px) and (max-width: 780px){
+header{
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5px;
+    padding: 10px;
+}
+.Titulo{
+    font-size: 30px;
+    padding-bottom: 24px;
+}
+.MenuNav {
+    min-height: auto;
+    justify-content: center;
+    gap: 8px;
+}
+.MenuNav a{
+    font-size: 20px;
+}
+
+.Sobre_mi{
+    flex-direction: column;
+    align-items: center;
+}
+.Sobre_mi p{
+    white-space: nowrap;
+}
+.Sobre_mi > div {
+    margin: 2px; 
+}
+
+.InfoListas > ul{
+    margin: 10px 0px 0px 30px;
+}
+.InfoListas > ul> li{
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+#PortfolioArea {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+.apartadoProyecto > img{
+    padding: 0px;
+    height: auto;
+    width: 300px;
+}
+.apartadoProyecto > h4{
+    font-size: 18px;
+}
+.apartadoProyecto > p{
+    font-size: 15px;
+}
+footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    text-align: center;
+}
+}
+@media (min-width: 768px) and (max-width: 959px) {
+.Titulo{
+    font-size: 30px;
+    padding-bottom: 24px;
+}
+.MenuNav a{
+    font-size: 25px;
+    padding: 30px;
+}
+
+.Sobre_mi{
+    flex-direction: column;
+    align-items: center;
+}
+.Sobre_mi p{
+    white-space: nowrap;
+    font-size: 15px;
+}
+.Sobre_mi > div {
+    margin: 2px; 
+}
+
+.InfoListas > ul{
+    margin: 10px 0px 0px 30px;
+}
+.InfoListas > ul> li{
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+#PortfolioArea {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 14px;
+}
+.apartadoProyecto > img{
+    padding: 0px;
+    height: auto;
+    width: 280px;
+}
+.apartadoProyecto > h4{
+    font-size: 20px;
+}
+.apartadoProyecto > p{
+    font-size: 15px;
+}
+footer {
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px;
+    text-align: center;
+}
+}
+@media (min-width: 959px) and (max-width: 1033px) {
+
+
+.Sobre_mi p{
+    white-space: nowrap;
+    font-size: 22px;
+}
+
+.InfoListas > ul> li{
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+#PortfolioArea {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 14px;
+}
+.apartadoProyecto > img{
+    padding: 0px;
+    height: auto;
+    width: 380px;
+}
+.apartadoProyecto > h4{
+    font-size: 25px;
+}
+.apartadoProyecto > p{
+    font-size: 22px;
+}
+#FormularioContacto p{
+    font-size: 25px;
+}
+#FormularioContacto > fieldset> input{
+    border: 1px solid rgba(29, 29, 29, 0.721);
+    width: 300px;
+    height: 30px;
+    font-size: 28px;
+}
+#FormularioContacto > fieldset> textarea{
+    border: 1px solid rgba(29, 29, 29, 0.721);
+    width: 300px;
+    height: 120px;
+    resize: none;
+}
+}
